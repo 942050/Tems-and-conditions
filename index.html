@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms &amp; Conditions</title>
+  <style>
+    /* ==========================================================================
+       Reset & Base Styling (Zero external dependencies, clean system typography)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #f3f4f6;
+      --bg-card: #ffffff;
+      --bg-terms: #f8fafc;
+      --border-subtle: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --primary-blue: #2563eb;
+      --primary-blue-hover: #1d4ed8;
+      --primary-blue-shadow: rgba(37, 99, 235, 0.28);
+      --gray-btn-bg: #f3f4f6;
+      --gray-btn-hover: #e5e7eb;
+      --gray-btn-text: #374151;
+      --accent-soft: #eff6ff;
+      --banner-bg: #fef3c7;
+      --banner-border: #fcd34d;
+      --banner-text: #92400e;
+      --radius-xl: 18px;
+      --radius-lg: 12px;
+      --radius-md: 10px;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       Centered Terms & Conditions Modal Card
+       ========================================================================== */
+    .modal-card {
+      width: 100%;
+      max-width: 550px;
+      background-color: var(--bg-card);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-subtle);
+      box-shadow:
+        0 20px 25px -5px rgba(17, 24, 39, 0.08),
+        0 8px 10px -6px rgba(17, 24, 39, 0.04);
+      display: flex;
+      flex-direction: column;
+      max-height: 94vh;
+      overflow: hidden;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ==========================================================================
+       Modal Header
+       ========================================================================== */
+    .modal-header {
+      padding: 22px 26px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: var(--radius-lg);
+      background-color: var(--accent-soft);
+      color: var(--primary-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(37, 99, 235, 0.16);
+    }
+
+    .header-text h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+
+    .header-text p {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    /* ==========================================================================
+       Scrollable Terms Box & Checkbox
+       ========================================================================== */
+    .modal-body {
+      padding: 18px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .terms-scrollbox {
+      background-color: var(--bg-terms);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      max-height: 240px;
+      overflow-y: auto;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      scroll-behavior: smooth;
+    }
+
+    .terms-scrollbox::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .terms-scrollbox::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .terms-scrollbox::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 999px;
+    }
+
+    .terms-scrollbox::-webkit-scrollbar-thumb:hover {
+      background-color: #94a3b8;
+    }
+
+    .terms-scrollbox h2 {
+      font-size: 0.91rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 14px;
+      margin-bottom: 4px;
+    }
+
+    .terms-scrollbox h2:first-child {
+      margin-top: 0;
+    }
+
+    .terms-scrollbox p {
+      margin-bottom: 10px;
+    }
+
+    .terms-scrollbox p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Agreement Checkbox Row */
+    .checkbox-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 2px;
+    }
+
+    .checkbox-wrapper input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 19px;
+      height: 19px;
+      min-width: 19px;
+      border: 2px solid var(--border-strong);
+      border-radius: 6px;
+      background-color: #ffffff;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .checkbox-wrapper input[type="checkbox"]:hover {
+      border-color: var(--primary-blue);
+    }
+
+    .checkbox-wrapper input[type="checkbox"]:checked {
+      background-color: var(--primary-blue);
+      border-color: var(--primary-blue);
+    }
+
+    .checkbox-wrapper input[type="checkbox"]:checked::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    .checkbox-label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       Animated Guilt-Trip Status Banner (Initially Hidden)
+       ========================================================================== */
+    .status-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--banner-bg);
+      border: 1px solid var(--banner-border);
+      color: var(--banner-text);
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .status-banner.is-visible {
+      display: flex;
+      animation: popIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .status-banner.is-shaking {
+      animation: popIn 0.26s cubic-bezier(0.22, 1, 0.36, 1), gentleNudge 0.32s ease;
+    }
+
+    .banner-icon {
+      font-size: 1.15rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes gentleNudge {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    /* ==========================================================================
+       Modal Footer & Buttons
+       ========================================================================== */
+    .modal-footer {
+      padding: 15px 26px 22px;
+      border-top: 1px solid var(--border-subtle);
+      background-color: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      min-height: 78px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Gray "Decline" Button */
+    .btn-decline {
+      background-color: var(--gray-btn-bg);
+      color: var(--gray-btn-text);
+      border-color: var(--border-strong);
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.1s ease;
+    }
+
+    .btn-decline:hover {
+      background-color: var(--gray-btn-hover);
+      color: var(--text-primary);
+    }
+
+    .btn-decline:active {
+      transform: scale(0.97);
+    }
+
+    /* Blue Runaway "I Agree" Button */
+    .btn-agree {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 12px var(--primary-blue-shadow);
+      z-index: 9999;
+      transition:
+        left 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        top 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.18s ease;
+    }
+
+    .btn-agree:hover {
+      background-color: var(--primary-blue-hover);
+    }
+
+    /* Invisible spacer preserves footer layout once "I Agree" detaches */
+    .agree-placeholder {
+      display: none;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       Cheerful April Fools' Reveal Overlay (Shown on 6th+ "Decline" click)
+       ========================================================================== */
+    .reveal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 24, 39, 0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 10000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .reveal-backdrop.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .reveal-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      max-width: 420px;
+      width: 100%;
+      padding: 30px 26px 26px;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(17, 24, 39, 0.28);
+      border: 1px solid var(--border-subtle);
+      transform: scale(0.92);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-backdrop.is-visible .reveal-card {
+      transform: scale(1);
+    }
+
+    .reveal-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .reveal-message {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .btn-play-again {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+      padding: 11px 24px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px var(--primary-blue-shadow);
+      transition: background-color 0.16s ease, transform 0.1s ease;
+    }
+
+    .btn-play-again:hover {
+      background-color: var(--primary-blue-hover);
+    }
+
+    .btn-play-again:active {
+      transform: scale(0.98);
+    }
+
+    /* ==========================================================================
+       Responsive Adjustments
+       ========================================================================== */
+    @media (max-width: 520px) {
+      .modal-header {
+        padding: 18px 20px 14px;
+      }
+      .modal-body {
+        padding: 16px 20px;
+      }
+      .terms-scrollbox {
+        max-height: 210px;
+        padding: 14px 15px;
+      }
+      .modal-footer {
+        padding: 14px 20px 18px;
+      }
+      .btn {
+        padding: 9px 16px;
+        font-size: 0.86rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Centered Terms & Conditions Modal Card -->
+  <main class="modal-card" role="dialog" aria-labelledby="modal-title" aria-describedby="modal-subtitle">
+    
+    <!-- Header with Shield/Document Icon -->
+    <header class="modal-header">
+      <div class="icon-badge" aria-hidden="true">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1 id="modal-title">Terms &amp; Conditions</h1>
+        <p id="modal-subtitle">Please review our updated legal agreement before continuing.</p>
+      </div>
+    </header>
+
+    <!-- Scrollable Terms Box, Checkbox & Animated Status Banner -->
+    <section class="modal-body">
+      <div class="terms-scrollbox" tabindex="0" aria-label="Terms and Conditions content">
+        <h2>1. The Mandatory Snack Tax</h2>
+        <p>
+          By accessing this page, you hereby grant the developer an irrevocable, worldwide license to claim exactly 15% of all nearby chips, cookies, and freshly baked goods. Calling "dibs" does not override this statutory snack levy.
+        </p>
+
+        <h2>2. Button Autonomy &amp; Free Range Rights</h2>
+        <p>
+          You acknowledge and respect that interactive UI elements on this screen are free-range components and may exercise their constitutional right to roam freely across the browser window whenever approached.
+        </p>
+
+        <h2>3. Unconditional Compliment Clause</h2>
+        <p>
+          By proceeding, you legally affirm that this website looks very nice today, the drop shadows are tasteful, and the typography is exceptionally crisp.
+        </p>
+
+        <h2>4. Spontaneous Dance Break Policy</h2>
+        <p>
+          Any user who spends more than 10 seconds attempting to read or accept this agreement is required by international web etiquette to perform at least one tiny chair wiggle.
+        </p>
+
+        <h2>5. April Fools' Immunity</h2>
+        <p>
+          You permanently waive the right to be mad if a button refuses to cooperate, dodges your cursor, or questions your life choices on April 1st.
+        </p>
+      </div>
+
+      <label class="checkbox-wrapper" for="agree-checkbox">
+        <input type="checkbox" id="agree-checkbox" />
+        <span class="checkbox-label">I have read and understood the Terms &amp; Conditions</span>
+      </label>
+
+      <!-- Animated Guilt-Tripping Alert Banner -->
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+        <span id="banner-icon" class="banner-icon" aria-hidden="true">🥺</span>
+        <span id="banner-text"></span>
+      </div>
+    </section>
+
+    <!-- Footer Buttons -->
+    <footer class="modal-footer">
+      <button type="button" id="decline-btn" class="btn btn-decline">Decline</button>
+      <span id="agree-placeholder" class="btn agree-placeholder" aria-hidden="true">I Agree</span>
+      <button type="button" id="agree-btn" class="btn btn-agree">I Agree</button>
+    </footer>
+  </main>
+
+  <!-- Cheerful April Fools' Reveal Modal Overlay -->
+  <div id="reveal-overlay" class="reveal-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="reveal-title" aria-describedby="reveal-desc">
+    <div class="reveal-card">
+      <h2 id="reveal-title" class="reveal-title">🎉 April Fools! 🎉</h2>
+      <p id="reveal-desc" class="reveal-message">
+        You caught us! Don't worry, you don't actually owe us any snacks, and the 'I Agree' button was rigged from the start. Have an awesome April Fools' Day!
+      </p>
+      <button type="button" id="play-again-btn" class="btn-play-again">Play Again</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const agreeBtn = document.getElementById("agree-btn");
+      const agreePlaceholder = document.getElementById("agree-placeholder");
+      const declineBtn = document.getElementById("decline-btn");
+      const agreeCheckbox = document.getElementById("agree-checkbox");
+      const statusBanner = document.getElementById("status-banner");
+      const bannerIcon = document.getElementById("banner-icon");
+      const bannerText = document.getElementById("banner-text");
+      const revealOverlay = document.getElementById("reveal-overlay");
+      const playAgainBtn = document.getElementById("play-again-btn");
+
+      // Playful phrases for the runaway "I Agree" button
+      const agreeTaunts = [
+        "Too slow!",
+        "Nope!",
+        "Try again!",
+        "Can't catch me!",
+        "Nice try!",
+        "Missed me!",
+        "Not today!",
+        "Almost!"
+      ];
+
+      // Escalating guilt-tripping steps for the "Decline" button
+      const declineEscalations = [
+        {
+          icon: "🤔",
+          alert: "Are you sure? These are very reasonable terms.",
+          buttonText: "Are you sure?"
+        },
+        {
+          icon: "😱",
+          alert: "Your mom will be mad if you don't agree.",
+          buttonText: "Your mom will be mad"
+        },
+        {
+          icon: "😬",
+          alert: "This is getting awkward... just click 'I Agree'!",
+          buttonText: "This is getting awkward"
+        },
+        {
+          icon: "🍪",
+          alert: "Think about the snack tax! Don't do this to us.",
+          buttonText: "Really? Still no?"
+        },
+        {
+          icon: "🥺",
+          alert: "Even the 'I Agree' button is starting to feel bad for you.",
+          buttonText: "Last chance..."
+        }
+      ];
+
+      let tauntIndex = -1;
+      let isDetached = false;
+      let lastDodgeTimestamp = 0;
+      let declineClicks = 0;
+
+      /**
+       * Cycles through playful phrases whenever "I Agree" dodges.
+       */
+      function getNextTaunt() {
+        tauntIndex = (tauntIndex + 1) % agreeTaunts.length;
+        return agreeTaunts[tauntIndex];
+      }
+
+      /**
+       * Picks a random (left, top) coordinate inside the browser window
+       * with at least 24px padding from all edges and at least 120px away
+       * from the button's current position.
+       */
+      function getRandomViewportPosition(btnWidth, btnHeight, currentLeft, currentTop) {
+        const padding = 24;
+        const minDistance = 120;
+        const maxLeft = Math.max(padding, window.innerWidth - btnWidth - padding);
+        const maxTop = Math.max(padding, window.innerHeight - btnHeight - padding);
+
+        let candidateLeft = padding;
+        let candidateTop = padding;
+
+        for (let attempt = 0; attempt < 20; attempt++) {
+          candidateLeft = Math.floor(padding + Math.random() * (maxLeft - padding));
+          candidateTop = Math.floor(padding + Math.random() * (maxTop - padding));
+
+          const distance = Math.hypot(candidateLeft - currentLeft, candidateTop - currentTop);
+          if (distance >= minDistance || (maxLeft - padding < minDistance && maxTop - padding < minDistance)) {
+            break;
+          }
+        }
+
+        return { left: candidateLeft, top: candidateTop };
+      }
+
+      /**
+       * Detaches the "I Agree" button smoothly on first interaction and jumps
+       * it to a new visible spot in the viewport.
+       */
+      function dodgeAgreeButton(event) {
+        if (event) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+
+        // Guard against duplicate events firing within the same gesture
+        const now = Date.now();
+        if (now - lastDodgeTimestamp < 80) {
+          return;
+        }
+        lastDodgeTimestamp = now;
+
+        const rect = agreeBtn.getBoundingClientRect();
+
+        if (!isDetached) {
+          // Leave an invisible placeholder of exact dimensions so footer layout doesn't shift
+          agreePlaceholder.style.display = "inline-flex";
+          agreePlaceholder.style.width = rect.width + "px";
+          agreePlaceholder.style.height = rect.height + "px";
+
+          // Lock exact current coordinates into fixed positioning before animating
+          agreeBtn.style.position = "fixed";
+          agreeBtn.style.left = rect.left + "px";
+          agreeBtn.style.top = rect.top + "px";
+          agreeBtn.style.margin = "0";
+          isDetached = true;
+
+          // Force reflow so browser registers starting position
+          void agreeBtn.offsetWidth;
+        }
+
+        // Update button text to next playful taunt
+        agreeBtn.textContent = getNextTaunt();
+
+        // Measure updated button dimensions so it stays cleanly within viewport padding
+        const updatedRect = agreeBtn.getBoundingClientRect();
+        const { left, top } = getRandomViewportPosition(
+          updatedRect.width,
+          updatedRect.height,
+          rect.left,
+          rect.top
+        );
+
+        agreeBtn.style.left = left + "px";
+        agreeBtn.style.top = top + "px";
+      }
+
+      /**
+       * Handles escalating guilt-trip prompts on "Decline" clicks, culminating
+       * in the April Fools' reveal modal on the 6th+ click.
+       */
+      function handleDeclineClick() {
+        declineClicks += 1;
+
+        if (declineClicks <= declineEscalations.length) {
+          const step = declineEscalations[declineClicks - 1];
+          bannerIcon.textContent = step.icon;
+          bannerText.textContent = step.alert;
+          declineBtn.textContent = step.buttonText;
+
+          // Re-trigger pop/nudge animation on every click
+          statusBanner.classList.remove("is-visible", "is-shaking");
+          void statusBanner.offsetWidth;
+          statusBanner.classList.add("is-visible", "is-shaking");
+        } else {
+          // 6th+ click: reveal the April Fools' prank overlay
+          revealOverlay.classList.add("is-visible");
+        }
+      }
+
+      /**
+       * Resets the entire prank back to its initial state.
+       */
+      function resetPrank() {
+        revealOverlay.classList.remove("is-visible");
+
+        // Reset "I Agree" button back into footer slot
+        isDetached = false;
+        tauntIndex = -1;
+        agreeBtn.textContent = "I Agree";
+        agreeBtn.style.position = "";
+        agreeBtn.style.left = "";
+        agreeBtn.style.top = "";
+        agreeBtn.style.margin = "";
+        agreePlaceholder.style.display = "none";
+
+        // Reset "Decline" button & status banner
+        declineClicks = 0;
+        declineBtn.textContent = "Decline";
+        statusBanner.classList.remove("is-visible", "is-shaking");
+        bannerText.textContent = "";
+
+        // Reset checkbox
+        agreeCheckbox.checked = false;
+      }
+
+      // Attach desktop hover, pointer, keyboard focus, and mobile touch listeners
+      agreeBtn.addEventListener("mouseover", dodgeAgreeButton);
+      agreeBtn.addEventListener("pointerenter", dodgeAgreeButton);
+      agreeBtn.addEventListener("focus", dodgeAgreeButton);
+      agreeBtn.addEventListener("touchstart", dodgeAgreeButton, { passive: false });
+      agreeBtn.addEventListener("click", dodgeAgreeButton);
+
+      // Keep detached button inside viewport with 24px padding on window resize
+      window.addEventListener("resize", function () {
+        if (!isDetached) return;
+        const rect = agreeBtn.getBoundingClientRect();
+        const padding = 24;
+        const clampedLeft = Math.min(
+          Math.max(padding, rect.left),
+          Math.max(padding, window.innerWidth - rect.width - padding)
+        );
+        const clampedTop = Math.min(
+          Math.max(padding, rect.top),
+          Math.max(padding, window.innerHeight - rect.height - padding)
+        );
+        agreeBtn.style.left = clampedLeft + "px";
+        agreeBtn.style.top = clampedTop + "px";
+      });
+
+      // Attach Decline and Play Again listeners
+      declineBtn.addEventListener("click", handleDeclineClick);
+      playAgainBtn.addEventListener("click", resetPrank);
+    })();
+  </script>
+</body>
+</html>
